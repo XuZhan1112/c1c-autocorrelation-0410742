@@ -1,0 +1,10 @@
+Copyright 2026 Zhan Xu
+
+The research note (PDF and TeX source), certificate (proof.json), prose,
+and reported results are licensed, to the extent copyright applies, under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+License and terms: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The Python programs are distributed under the separate MIT license in
+LICENSE-MIT.txt. Third-party works cited in the note retain their own terms.

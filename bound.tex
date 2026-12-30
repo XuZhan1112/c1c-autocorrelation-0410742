@@ -1,0 +1,438 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=14pt,headsep=9pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,booktabs,xcolor,graphicx,tikz}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.9]{sourcesanspro}
+\usepackage{microtype,fancyhdr,titlesec,enumitem}
+\usepackage[breaklinks=true,colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{152D44}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{rust}{HTML}{A2452D}
+\definecolor{pale}{HTML}{F1F6F6}
+\hypersetup{pdftitle={An upper bound for the Barnard--Steinerberger autocorrelation constant},pdfauthor={Zhan Xu}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries AUTOCORRELATION INEQUALITIES}
+\fancyhead[R]{\small\sffamily\color{ink}Research note \enspace / \enspace 30 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Computer-assisted argument \enspace \textperiodcentered\enspace v1.0.0}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\color{teal}\thesection}{.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{4pt}{7pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\kap}{\kappa}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\bfit}[1]{\textbf{\sffamily\color{teal}#1}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\cmax}{c_{\max}}
+\newcommand{\ct}{C_{1\mathrm c}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\Lw}{\mathcal L}
+\newcommand{\eval}[1]{\left.#1\right.}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\raggedbottom
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont
+An upper bound for the Barnard--Steinerberger\\autocorrelation constant\par}
+\vspace{2pt}
+{\sffamily\color{teal}\large A doubled-circle argument with an exact rational certificate\par}
+\vspace{5pt}
+{\sffamily\color{ink}\textbf{Zhan Xu}\enspace\textcolor{teal}{\href{https://orcid.org/0009-0002-0896-5096}{ORCID 0009-0002-0896-5096}}\hfill\small\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+{\sffamily\small\href{https://doi.org/10.5281/zenodo.25789620}{doi:10.5281/zenodo.25789620}\par}
+\vspace{4pt}
+\bfit{Abstract.} We bound the Barnard--Steinerberger autocorrelation constant by $0.410742$. We combine signed trigonometric minorants for arc masses with an annular contribution on the doubled circle and verify the resulting inequalities by a rational certificate.
+
+For a nonnegative $f\in L^1(\R)$ of unit integral, write
+\[
+ g_f(t)=\int_{\R}f(x)f(x+t)\dd x,\qquad
+ \ct=\sup_f\ \essinf_{|t|\le1}g_f(t).
+\]
+Evenness of $g_f$ reduces the interval to $[0,1]$. The pointwise infimum is at most the essential infimum, so the bound also applies to the minimum in entry~1c \cite{table}.
+\note{\bfit{Theorem.} No such $f$ has $g_f(t)\ge m$ for almost every $t\in[-1,1]$, where
+\[
+                 m=\frac{205371}{500000}=0.410742.
+\]
+In particular, $\ct\le m$.}
+\subsection{Comparison with previous bounds}
+Barnard and Steinerberger introduced the problem \cite{BS}. The table for entry~1c \cite{table} listed a lower bound of $0.4103781957\ldots$ and Coleman's upper bound of $0.4107533$ \cite{Coleman} on 30 December 2026. The theorem lowers the latter by $0.0000113$.
+
+We use the periodic method of Sonny \cite{Sonny}, Seelman's doubled circle and parabolic windows \cite{Seelman}, and refinements involving Fourier phases, several radii and first-moment cancellation \cite{recent,Coleman}. Two estimates sharpen the argument.
+\begin{enumerate}[leftmargin=1.55em,itemsep=2pt,topsep=2pt]
+\item For each of two rectangles on opposite lifts, we bound the sum of its side masses from below by a signed trigonometric minorant. The first harmonic gives a further bound on the larger sum. Together they reduce the error in the phase estimate.
+\item Pairs with one central point and one annular point give a positive term on the lower-bound side of the window inequality. We retain this term even when the upper estimate uses only the shorter period. Disjointness is checked in the space of ordered sample pairs.
+\end{enumerate}
+\subsection{Consequence for integer difference bases}
+Let $A\subset\mathbb Z$ be finite with $[1,n]\cap\mathbb Z\subset A-A$, $n\ge1$. Then
+\[
+       \frac{|A|^2}{n}>\frac{500000}{205371}=2.434618324885\ldots .
+\]
+Indeed, let $f$ equal $n/|A|$ on the union of the intervals $[a/n,(a+1)/n)$ for $a\in A$, and zero elsewhere. At $t=j/n$ for $0\le j\le n$, its autocorrelation equals $n/|A|^2$ times the number of representations of $j$. Between knots it is linear, by the triangular overlap of equal intervals. Thus $g_f\ge n/|A|^2$ on $[-1,1]$, giving the strict inequality by the theorem. This transfer is the $g=1$ case of Kravitz \cite{Kravitz}. Taking an infimum gives a non-strict lower bound for the R\'edei--R\'enyi constant \cite{BT}.
+
+\newpage
+\section{Two periods and a maximizing window}
+\bfit{Proof strategy.} A counterexample forces a lower bound on a parabolic average of the difference law. Sections 2--5 bound the same average from above on circles of lengths $L$ and $2L$. Section 6 estimates the arc masses. Section 7 compares the bounds in eleven cases.
+
+Suppose $g_f\ge m$ almost everywhere on $[-1,1]$. All terminating decimals in the proof are exact rationals. Set
+\[
+ \omega=4.4934,\quad L=2\pi/\omega\in(1.39831,1.39832),\quad
+ \ph(z)=1-\cos(\omega z),\qquad \delta=0.00006206 .
+\]
+Write $\T_d=\R/d\mathbb Z$ and $|z|_d$ for distance to zero there. Reduce the probability law $f(x)\dd x$ first to $\mu$ on $\T_{2L}$, then to $\nu$ on $\T_L$. Their densities ensure that arc endpoints are null. For two independent samples from $\mu$, Tonelli's theorem gives the difference law
+\[
+ G=m\ind_{|z|_{2L}\le 1}\dd z+H,\qquad H\ge0,\qquad H(\T_{2L})=1-2m .
+\]
+The interval embeds because $2L>2$. After reduction to $\T_L$, the displayed uniform part has density $m$ on $|z|_L<L-1$ and $2m$ on the rest, up to endpoints. Write $\widehat\nu(j)=\int e^{ij\omega z}\dd\nu(z)$, $c=|\widehat\nu(1)|$. The difference law has Fourier coefficients $|\widehat\nu(j)|^2$ at frequencies $j\omega$, so
+\begin{equation}\label{spec}
+ s_j=1-2m+2m\frac{\sin(j\omega)}{j\omega},\quad
+ |\widehat\nu(j)|\le\sqrt{s_j}\quad(j\ge1),\qquad
+ c^2+\int\ph\dd H=s_1\le\delta.
+\end{equation}
+In particular $0\le c\le\cmax=.00788$. We use Seelman's kernel
+\[
+ P(z)=\left|\frac1{500}\sum_{j=0}^5 w_j e^{ij\omega z}\right|^2
+ =\sum_{j=0}^5p_j\cos(j\omega z),\qquad w=(33,87,130,130,87,33).
+\]
+Here $p_j\ge0$, $\sum p_j=1$, $p=p_1=.362096$, and $\sum p_j(j\omega)^2/2\le B=36$. Hence $0\le P\le1$ and $P(z)\ge1-B|z|_L^2$. By \eqref{spec}, $p_0+\sum_{j=2}^5p_j\sqrt{s_j}\le u=.40324$. Uniformly in $y$,
+\[
+ \int P(z-y)\dd\nu(z)\le\Lw:=u+pc\le U=.4061.
+\]
+For any radius $r$ in Table~\ref{bands} ($.013\le r\le.028$) put $\tau_r^d(z)=(1-|z|_d^2/r^2)_+$ and $\tau_r=\tau_r^L$. Let $A(z)=\int\tau_r(z-y)\dd\nu(y)$ and translate both laws so $a=\max A=A(0)$. This can be done separately for each $r$. As $Br^2<1$, we have $\tau_r\le P$. Write $g:=\Lw-a\ge0$ for the gap. Define
+\[
+ \kap=(\omega r)^2/2,\quad b=\kap-\kap^2/6,\quad E=4mr/3,\quad
+ \psi=\tau_r-1+\ph/b,\quad J=1-2m+E-\delta/b.
+\]
+We have $0<b\le\ph(r)$. The decrease of $\sin x/x$ for $0<x\le\pi/2$ gives $\ph(z)\ge b|z|_L^2/r^2$ inside the window. Outside, $\ph(z)\ge b$. Thus $\psi\ge0$. Integrating and using \eqref{spec} yields
+\begin{equation}\label{lower}
+ a\ge I:=\int A\dd\nu=\int\tau_r\dd G\ \ge\ J+c^2/b+\int\psi\dd H.
+\end{equation}
+Both $E$ and $b$ increase with $r$ in this range. Thus $a\ge J(r)\ge J(.013)>.149$ and $g\le U-a<.26$. Write $q=\nu([-r,r])$, $t=q-a$. Differentiating at the maximum using the Lipschitz bound $2/r$ gives
+\begin{equation}\label{var}
+ \int_{-r}^r z\dd\nu(z)=0,\qquad \int_{-r}^r z^2\dd\nu(z)=r^2t,\qquad
+ 0\le t\le V:=g/(1-Br^2).
+\end{equation}
+The last inequality follows from $\Lw\ge\int P\dd\nu\ge q-Br^2t$.
+
+
+\newpage
+\linespread{1.01}\selectfont
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\section{Bounds for translated windows}
+Row $i$ of Table~\ref{bands} takes $r=r_i$ and assumes $g_{\rm lo}=e_{i-1}\le g(r_i)\le e_i=g_{\rm hi}$, where
+\[
+\begin{aligned}
+1000(r_1,\ldots,r_{11})&=(28,23,20,18,17,16,15,14,13,13,13),\\
+1000(e_0,\ldots,e_{11})&=(0,9,19,28,38,48,54,67,80,122,174,260).
+\end{aligned}
+\]
+As $r$ decreases, $a$ cannot increase, so $g$ cannot decrease. Section 7 uses this to prove coverage.
+We now bound $A(z)$ near zero by a multiple of $P(z)$ and farther away by the difference law.
+Put $\theta=\Lw-(1-\lambda)g$, with
+\[
+ (\lambda,h)=
+ \begin{cases}
+ (4Br^2,r)&\text{rows 1--8},\\
+ (.062,2r)&\text{rows 9--10},\\
+ (.24,.05)&\text{row 11}.
+ \end{cases}
+\]
+Thus $a\le\theta=a+\lambda g\le\Lw$. Set $s=.055$ in rows 1--9 and $s=.05$ in rows 10--11. In this section distances without subscripts are taken on $\T_L$. We adapt the local estimates of \cite{Seelman}.
+
+\bfit{Near zero.} For $|z|\le s$ we have $A(z)\le\theta P(z)$. Indeed, put $\beta=B/\lambda$. For $|z|\le h$ one has
+\[
+ \tau_r(y)+\tau_r(y-z)\ \le\ 2(1-\beta z^2)P(y-z/2).
+\]
+When both terms are positive, the left side divided by two is $1-(y-z/2)^2/r^2-z^2/(4r^2)$ in local coordinates. Use $B\le r^{-2}$ and $\beta\le1/(4r^2)$. For just one positive term use $2(1-\beta h^2)(1-B(r+h/2)^2)\ge1$. Integrating gives $2A(z)\le a+A(z)\le2\Lw(1-\beta z^2)$. Taking a convex combination with $A(z)\le a$ gives
+\[
+ A(z)\le\lambda\Lw(1-\beta z^2)+(1-\lambda)a
+ =\theta-B\Lw z^2\le\theta(1-Bz^2)\le\theta P(z).
+\]
+
+Rows 9--10 already cover $|z|\le2r$, and row 11 covers $|z|\le s$. For rows 1--8 and $r\le|z|\le 2r$, the same two-window sum is at most $3P(y-z/2)/2$. For two active terms use the preceding identity with $z^2\ge r^2$. For one use $3(1-4Br^2)/2\ge1$. Thus $A(z)\le3U/4\le a(1-4Br^2)$. Finally, in rows 1--10, if $2r\le|z|\le s$ the two windows have disjoint interiors. Their sum is at most one and vanishes unless $|y-z/2|\le r+s/2$. Comparing with $P(y-z/2)$ gives $a+A(z)\le U/(1-B(r+s/2)^2)\le a(2-Bs^2)$. In both ranges $A(z)\le a(1-Bz^2)\le\theta P(z)$. The row checks use $a\ge u-g_{\rm hi}$.
+
+\bfit{Transfer to the difference law.} On $\T_d$, let $\eta$ be a probability law, $G_\eta$ its difference law and $\eta_0\le\eta$ a submeasure of mass $q_*>0$ in a short arc with local mean $\xi$ and conditional variance $\sigma^2$. For $R^2\ge r^2+\sigma^2$,
+\begin{equation}\label{transfer}
+ q_*(r/R)^2\int\tau_r^d(z-y)\dd\eta(y)
+ \ \le\ \int\tau_R^d(z-\xi-w)\dd G_\eta(w).
+\end{equation}
+Restrict the subtracted sample to $\eta_0$, writing it as $\xi+\zeta$. At fixed $y$, the average on the right over this submeasure is nonnegative and at least $q_*(1-(|z-y|_d^2+\sigma^2)/R^2)$, by unwrapping at $z-y$ and using the mean-zero displacement. This proves \eqref{transfer}.
+
+In our applications $q_*=Q+t$ with $Q>0$ and variance at most $r^2t/q_*$. Take $R=r\sqrt{1+t/q_*}$. If the window meets base density at most $km$ and excess mass at most $d_0$, the left integral without its prefactor is at most
+\begin{equation}\label{gamma}
+ (kE+d_0)\Gamma(Q),\qquad
+ \Gamma(Q)=\frac1Q\min\left(1.052,1+\frac{V}{2Q}\right).
+\end{equation}
+Indeed the two contributions on the right of \eqref{transfer} are at most $kE(R/r)$ and $d_0$. Division by $q_*(r/R)^2$ gives at most $(kE+d_0)(R/r)^3/q_*$ since $R\ge r$. Now $(R/r)^3/q_*=\rho(2-\rho)^{3/2}/Q$ with $\rho=Q/q_*$. The numerator is concave on $[0,1]$, maximized at $4/5$, and bounded by its tangent $(3-\rho)/2$ at $1$. Use $1-\rho\le V/Q$. On the short circle use $\eta=\nu$, $\eta_0=\nu|_{[-r,r]}$, $Q=a$ and $\xi=0$.
+
+\newpage
+\section{The two lifts and the annular contribution}
+The base density can double on $\T_L$, whereas on $\T_{2L}$ it never exceeds $m$. The price of using the larger circle is an additional contribution from pairs whose separation is close to $L$. We keep track of that contribution in \eqref{double} and then bound it in Sections 4--5.
+
+\bfit{Short-circle upper bound.} Put $D_0=(2E+2\delta)\Gamma(a)$. For rows 1--9 we first extend $A(z)\le\theta P(z)$ to $|z|_L\le.195$. In \eqref{transfer}, $R<.04$. For $.055<|z|_L\le.11$ the window has base density $m$ and excess at most $\delta/.002$, since $\ph(.015)>.002$. For $.11<|z|_L\le.195$ use $\delta/.048$ from $\ph(.07)>.048$. Here $P$ is bounded below on the two ranges by $.60$ and $.205$, respectively, using terms $0$ to $3$ and bounding the others by $-p_j$. The bounds in \eqref{gamma} are at most $a$ times the corresponding lower bounds on $P$.
+
+For $.195<|z|_L\le.36$, $R<.038$ by \eqref{var} and the row checks. The base density is still $m$ and $\ph(.155)>.2$. Thus $A(z)\le (E+5\delta)\Gamma(a)\le D_0$. For rows 10--11 we use $R<.02$ and $.05<|z|_L\le.36$, giving $A(z)\le(E+\delta/.009)\Gamma(a)\le D_0$ since $\ph(.03)>.009$. In all rows $|z|_L>.36$ gives base density at most $2m$ and excess at most $2\delta$ since $\ph(.27)>.5$. Hence $A(z)\le D_0$ there too. Each excess estimate here uses the implication
+\[
+       \inf_{w\in J'}\ph(w)\ge h_0>0\quad\Longrightarrow\quad H(J')\le\delta/h_0 ,
+\]
+also valid for the reduction of $H$ since $\ph$ has period $L$.
+
+For $D\le a\le\theta$, a bound of either $\theta P(z)$ or $D$ implies $A(z)\le D+(\theta-D)P(z)$. Integrating and using $D_0\le a$ gives
+\begin{equation}\label{short}
+ I\le\theta\Lw+(1-\Lw)D_0 .
+\end{equation}
+
+\bfit{Central arcs.} For rows 1--9, the lift of $[-r,r]$ consists of arcs about $0$ and $L$. Translate by $L$ if needed so that their masses are $q_0\ge q_1=\ell$. Thus $q_0=a+t-\ell$. For $Q=a-\ell>0$, apply \eqref{transfer} on $\T_{2L}$ using the primary arc about zero. Its mean satisfies $|\xi|\le r$ and its variance is at most $r^2t/q_0$ by \eqref{var}. Even for small $Q>0$, we have $t/q_0=t/(Q+t)<1$, hence $R<\sqrt{2}\,r\le\sqrt{2}\cdot .028<.04$. The tighter bound $.038$ above applies to the short-circle window. Let $A_2(z)=\int\tau_r^{2L}(z-y)\dd\mu(y)$. For $|z|_L>.36$ the transferred window has base density at most $m$ and $|w|_L>.36-r-.04>.27$. Thus $A_2(z)\le(E+2\delta)\Gamma(Q)$. By $L$-periodicity, $I=\int A\dd\mu$. For $|z|_L\le.36$ use the preceding bounds on $A$. Elsewhere split $A(z)=A_2(z)+A_2(z+L)$ and apply the envelope to $A_2(z)$ alone. This gives
+\begin{align}
+ D_1&=\max\{(E+5\delta)\Gamma(a),(E+2\delta)\Gamma(Q)\},\qquad
+ R_{\rm opp}=\iint_{|z|_L>.36}\tau_r^{2L}(z+L-y)\dd\mu(y)\dd\mu(z),\nonumber\\
+ I&\le\theta\Lw+(1-\Lw)D_1+R_{\rm opp}\qquad(D_1\le a).\label{double}
+\end{align}
+
+\bfit{Retained annulus.} Define the nonnegative function and its average
+\[
+ F_r(z)=\ind_{\,2r<|z|_L<.398-r}\big[\cos(\omega r)-\cos(\omega(|z|_L-r))\big],
+ \qquad N=\int F_r\dd\nu .
+\]
+Write an annular point on the doubled circle as $z+jL$ with $2r<|z|<.398-r$ and $j\in\{0,1\}$. Pair it with the central arc about $(1-j)L$ and take both orders. Every difference has $2L$-distance greater than $L-.398>1$, so these pairs contribute solely to $H$. Its short distance lies between $|z|_L-r$ and $|z|_L+r$. Hence on these pairs $\ph\ge F_r(z)$ and $b\psi\ge F_r(z)$ since $b\psi\ge\ph-b\ge\ph(|z|_L-r)-\ph(r)=F_r(z)$. Each opposite central arc has mass at least $\ell$. The two orders are disjoint because exactly one point is central. Their contributions to $\int\ph\dd H$ and $\int\psi\dd H$ are at least $2\ell N$ and $2\ell N/b$, respectively. In particular
+\begin{equation}\label{ann}
+             2\ell N\le\delta-c^2 .
+\end{equation}
+
+
+\newpage
+\section{Mass constraints on opposite arcs}
+Take $d=.36-.028=.332$, $S_+=[d,L/2]$ and $S_-=[L/2,L-d]$ inside $[0,L)$. Enlarge these arcs only towards the midpoint by $r$, giving $T_+=[d,L/2+r]$ and $T_-=[L/2-r,L-d]$.
+\begin{center}
+\begin{tikzpicture}[x=9.7cm,y=1cm,font=\small\sffamily]
+\foreach \y in {0,.78}{
+ \draw[ink!32] (0,\y)--(1.3983,\y);
+ \foreach \x in {.332,.69915,1.0663} {\draw[ink!28,dashed] (\x,-.23)--(\x,1.03);}
+}
+\draw[line width=4pt,teal] (.332,.78)--(.69915,.78);
+\draw[line width=4pt,rust] (.69915,.78)--(1.0663,.78);
+\draw[line width=4pt,teal] (.332,.07)--(.72715,.07);
+\draw[line width=4pt,rust] (.67115,-.07)--(1.0663,-.07);
+\node[above,teal] at (.515,.81) {$S_+$};
+\node[above,rust] at (.882,.81) {$S_-$};
+\node[below,teal] at (.515,-.1) {$T_+$};
+\node[below,rust] at (.882,-.1) {$T_-$};
+\node[above] at (.332,1) {$d$};
+\node[above] at (.69915,1) {$L/2$};
+\node[above] at (1.0663,1) {$L-d$};
+\node[left] at (0,.78) {$0$}; \node[right] at (1.3983,.78) {$L$};
+\node[left] at (0,0) {$L$}; \node[right] at (1.3983,0) {$2L$};
+\node[above,ink] at (.147,.78) {first lift};
+\node[above,ink] at (.147,0) {second lift};
+\end{tikzpicture}
+
+{\small\itshape The two rectangles pair arcs of like colour. The first coordinates separate the rectangles.}
+\end{center}
+Each pair contributing to $R_{\rm opp}$ has one projection in $[.36,L-.36]$ and the other within $r\le.028$ on the opposite lift. Both projections lie in $[d,L-d]$. Choose $i$ so the first-lift coordinate belongs to $S_i$. The other projection lies in $T_i$, even across $L/2$. Thus the rectangles $S_i\times(L+T_i)$ and their transposes cover these pairs and are disjoint up to null endpoints.
+
+For projected coordinates $x,y$ in a rectangle, $|x-y|\le L/2+r-d<L-1$. The actual distance on $\T_{2L}$ is $L-|x-y|>1$, where $H$ agrees with $G$. The shifted window satisfies $\tau_r^{2L}(x+L-(y+L))=\tau_r(x-y)$, also in reverse order. Both points lie outside the central arcs, so these pairs are disjoint from the annular pairs even when their differences coincide.
+
+Since $\tau_r\ge0$, extending the integral in $R_{\rm opp}$ to the full rectangles gives an upper bound. Since $\psi\ge0$, we can restrict its integral to the rectangles and the annular pairs. Combining the two orders and using $\tau_r-\psi=1-\ph/b$ gives
+\begin{equation}\label{rect}
+ R_{\rm opp}-\int\psi\dd H
+ \le -2\ell N/b+2\sum_{i=+,-}
+ \int_{S_i\times(L+T_i)}(1-\ph(x-y)/b)\dd\mu(x)\dd\mu(y).
+\end{equation}
+
+\bfit{Two mass constraints.} Write $p_i=\mu(S_i)$ and $p'_i=\mu(L+T_i)$. Then $p_i+p'_i\ge\nu(S_i)$. Section 6 gives a common lower bound $S$ on these two projected masses using both sine and cosine coefficients. Moreover the cosine of the first harmonic is at least $.99$ on the central arc, at least $.078$ outside $S_+\cup S_-$, and at least $-1$ everywhere. Integrating gives
+\begin{equation}\label{larger}
+ \max_i(p_i+p'_i)\ge
+ \frac{.078+.912a-c}{2(1.078)}=:S_{\rm big}.
+\end{equation}
+Indeed the central mass is $q\ge a$ and $\int\cos(\omega z)\dd\nu(z)\le c$. More explicitly, if $T=\nu(S_+)+\nu(S_-)$, then
+\[
+ c\ge\re\widehat\nu(1)\ge .99q+.078(1-q-T)-T
+   \ge .078+.912a-1.078T.
+\]
+The sum of the two side masses over both rectangles is at least $T$. Thus the larger sum can use $\max(S,S_{\rm big})$ and the other can use $S$.
+
+\bfit{Phase dispersion.} For an arc $Y$ of positive mass $v$ among these four sides, let $s_Y=1-|\E_Y e^{i\omega X}|$, with conditional expectation under $\mu$. Put $\bar v=\min(v,.16)$. We claim
+\begin{equation}\label{disp}
+ s_Y\ \ge\ 4.88(Q\bar v)^2-\varepsilon,\qquad
+ \varepsilon=.000040+\kap V/Q,\quad Q=a-\ell>0 .
+\end{equation}
+For example, at $a=.4$ and $c=.001$, \eqref{larger} forces one of the sums to exceed $.204$. The dispersion bound converts such a mass constraint into an upper bound on the corresponding rectangle's contribution, even if the mass split between the two sides is unknown.
+
+To prove \eqref{disp}, we compare the phases on $Y$ with those on the primary central arc.
+
+\newpage
+\section{From phase dispersion to a rectangle bound}
+\bfit{Proof of \eqref{disp}.} Let $C$ denote the primary central arc. By \eqref{var}, $s_C\le\kap t/q_0\le\kap V/Q$. The conditional phases of $Y$ and $C$ have arguments represented by $\omega y_*$ and $\omega x_*$ with $y_*\in Y$ and $x_*\in C$, since each arc has length less than $L/2$. Choose these representatives on their actual lifts. For independent conditional samples $Y_0,X_0$ on the two arcs, put $z_*=y_*-x_*$. We have
+\[
+ \E\ph(Y_0-X_0-z_*)=1-(1-s_Y)(1-s_C)\le s_Y+s_C .
+\]
+In fact independence gives
+$\E e^{i\omega(Y_0-X_0-z_*)}=|\E_Y e^{i\omega Y_0}|\,|\E_C e^{i\omega X_0}|$.
+The absolute difference from $z_*$ in unwrapped coordinates is at most $L/2+r-d+2r<L/2$. Throughout this range $\ph$ increases with absolute displacement, so the other zero at displacement $L$ cannot affect the test. A \emph{single} window about $z_*$ on the doubled circle suffices. Since $Q\le a\le U$, we have $\rho=\bar v Q/(2m)\le .16U/(2m)<.08$. On the conditional pairs,
+\[
+ \ph(Y_0-X_0-z_*)\ge \ph(\rho)
+ - \ind_{|Y_0-X_0-z_*|_{2L}\le\rho}
+ \big(\ph(\rho)-\ph(Y_0-X_0-z_*)\big).
+\]
+The subtracted test is nonnegative. Its entire window has short distance at least $d-r-\rho\ge.224$ from zero, where $\ph>1/3$. By \eqref{spec}, the excess mass there is at most $3\delta$. The uniform part has density at most $m$. For any nonnegative test $W$, restricting the two independent samples to $Y\times C$ gives
+\[
+ v q_0\,\E W(Y_0-X_0)
+ =\int_{Y\times C}W(y-x)\dd\mu(y)\dd\mu(x)\le\int W\dd G .
+\]
+Apply this to the subtracted test and use $v q_0\ge\bar v Q$. Then
+\begin{align*}
+ s_Y+s_C &\ge\ph(\rho)-
+ \frac{2m\int_0^\rho(\ph(\rho)-\ph(x))\dd x+3\delta\ph(\rho)}{\bar v Q}\\
+ &\ge\frac{1}{\rho}\int_0^\rho\ph(x)\dd x
+       -\frac{3\delta\ph(\rho)}{\bar v Q}
+ \ \ge\ A_0(\bar v Q)^2-B_0(\bar v Q),\\
+ A_0&=\frac{.99\,\omega^2}{24m^2},\qquad B_0=\frac{3\delta\omega^2}{8m^2}.
+\end{align*}
+For the last step use $\omega^2 x^2/2-\omega^4 x^4/24\le\ph(x)\le\omega^2 x^2/2$ and $(.08\omega)^2/20<.01$. Now $.99A_0>4.88$ and $B_0^2/(.04A_0)<.000040$. Completing the square proves \eqref{disp}.
+
+\bfit{Bounding one rectangle.} Suppress the index and write its masses as $x,y$, with $x+y\ge s_0\ge0$. If either vanishes the integral is zero. Otherwise the conditional mean of $\ph$ on this rectangle is at least $s_X+s_Y-s_Xs_Y$. If either dispersion is at least $b$, the integral of $1-\ph/b$ is nonpositive. We use the refined estimate only when
+\begin{equation}\label{clip}
+                  4.88(.16Q)^2-\varepsilon\ge b.
+\end{equation}
+Thus for a positive integral $x,y<.16$, and the mean of $\ph$ is at least $(1-b)(s_X+s_Y)$. Put
+\[
+ H_* =1+2(1-b)\varepsilon/b,\qquad \gamma=(1-b)4.88Q^2/b .
+\]
+Applying \eqref{disp} to the two sides gives the lower bound $(1-b)(4.88 Q^2(x^2+y^2)-2\varepsilon)$ on the mean of $\ph$. The integral is bounded by $xy[H_*-\gamma(x^2+y^2)]$. For a positive bracket use $xy\le z=(x^2+y^2)/2$, $z\ge s_0^2/4$. Maximizing the resulting parabola gives the upper bound
+\begin{equation}\label{err}
+ \rr(s_0)=\max(0,z_{\max}(H_*-2\gamma z_{\max})),\qquad
+ z_{\max}=\max\{H_* /(4\gamma),s_0^2/4\}.
+\end{equation}
+The error allowed for both rectangles and both orders is
+$\mathcal E=2\rr(S)+2\rr(\max\{S,S_{\rm big}\})$.
+
+
+\newpage
+\section{Trigonometric certificates}
+We now construct the lower bounds on $N$ in Section 3 and on $\nu(S_\pm)$ in Section 4. We integrate a trigonometric minorant of each target, using \eqref{spec} to control its nonconstant terms.
+
+The search minimizes the expected target function over a sampled set of angles with relaxed moment constraints. The dual variables give trial polynomials. The proof checks their integer coefficients on the full circle.
+The file \texttt{proof.json} contains 23 annulus rows and 3 arc rows of coefficients with scale $10^{10}$. Each row gives a radius $r'$ in thousandths, a weight $h'\ge0$, and a trigonometric polynomial
+\[
+ B_f(\eta)=f_0+\sum_{j=1}^n(f_j\cos(j\eta)+d_j\sin(j\eta)),\qquad
+ K_{r'}(\eta)=\left(1-\frac{1-\cos\eta}{(\omega r')^2/2}\right)_+ .
+\]
+All annulus rows have empty sine arrays, so both sides of \eqref{rowa} are even and the positive half suffices. Arc rows have signed sine coefficients and are checked on both halves. The two types of row certify the following pointwise inequalities, with $\eta=\omega z$, using the signed short representative of $z$.
+\begin{align}
+ B_f(\eta)+h'K_{r'}(\eta)&\le F_r(z)
+       &&\text{for an annulus row, }r'=r,\label{rowa}\\
+ B_f(\eta)+h'K_{r'}(\eta)&\le \ind_{S_+}(z)
+       &&\text{for an arc row, }r'=.028.\label{rowb}
+\end{align}
+Since $r'\ge r$ and $1-\cos\eta\le\eta^2/2$, $K_{r'}(\omega z)\ge\tau_r(z)$. Reflection gives \eqref{rowb} for $S_-$ by negating all sine coefficients. Write $b_j=\sqrt{f_j^2+d_j^2}$. Integrating against $\nu$ and using $\int\tau_r\dd\nu=a=u+pc-g$ bounds each target integral from below by
+\begin{equation}\label{row}
+ f_0-\sum_{j=2}^n b_j\sqrt{s_j}
+       +h'(u-g)+(h'p-b_1)c.
+\end{equation}
+Indeed the signed sine and cosine terms cost at most $b_j|\widehat\nu(j)|$ together. For the annulus let $\nn$ be the maximum of zero and \eqref{row} over the applicable annulus rows. Then $N\ge\nn$. The analogous maximum over the arc rows is the common lower bound $S$ from Section 4.
+
+\subsection{Pointwise checks including the jumps}
+Set $x=\tan(|\eta|/2)$, so $\cos\eta=(1-x^2)/(1+x^2)$ and $|\sin\eta|=2x/(1+x^2)$. Each row lists knots with denominator $10^{12}$. The first knot is only a search aid. Both branches of the positive part on the left are checked over each interval. For arc rows, the last knot $x_0$ satisfies $x_0\ge\tan(.332\omega/2)$. Use target one only for positive angles with $x\ge x_0$ and zero otherwise. For annulus rows, use target zero except between the last two knots, both positive and with the larger at most $\tan(\omega(.398-r)/2)$. Inside use
+\[
+              \frac{2x^2\cos(\omega r)-2x\sin(\omega r)}{1+x^2}.
+\]
+This is nonpositive if $|z|_L\le2r$, so it is still a lower bound there. The checked targets are no larger than the actual right sides, with the zero target checked on the excluded side of every jump.
+
+\bfit{Polynomial replay.} The verifier uses $(\cos\eta+i\sin\eta)^j=(1+ix)^{2j}/(1+x^2)^j$ on the positive half and the conjugate on the negative half. It rounds the displayed cosine down and sine up. Clearing $(1+x^2)^n$ and positive denominators gives integer polynomials. Each interval $[\alpha,\beta]$ is mapped from $v\ge0$ by $x=(\alpha+\beta v)/(1+v)$, or $x=\alpha+v$ on the final ray. Substituting $v=t/(1-t)$ and clearing $(1-t)^n$ with $n$ here the polynomial degree gives Bernstein coefficients up to positive scaling. Midpoint subdivision until all coefficients are nonnegative certifies the continuum, including limits at infinity.
+
+\newpage
+\linespread{1.05}\selectfont
+\section{Closing the inequalities}
+For each row let $\mathcal B=J+c^2/b-\theta\Lw$. Equations \eqref{lower} and \eqref{short} imply
+$\mathcal B-(1-\Lw)D_0\le0$. In rows 1--9 we have the stronger necessary inequality
+\begin{equation}\label{one}
+         \mathcal B+2\ell\nn/b-(1-\Lw)D_0\le0 .
+\end{equation}
+Indeed the annular pairs alone supply this gain in \eqref{lower}. Alternatively, when $Q>0$, $D_1\le a$ and \eqref{clip} holds, equations \eqref{lower}, \eqref{double} and \eqref{rect} imply
+\begin{equation}\label{two}
+         \mathcal B+2\ell\nn/b-(1-\Lw)D_1-\mathcal E\le0 .
+\end{equation}
+We exclude a parameter box as soon as the left side of any applicable inequality has a positive lower bound throughout the box. In rows 10--11 the check uses $\mathcal B-(1-\Lw)D_0$ alone.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Row & $1000r$ & Range of $1000g$ & Polynomial replay & Interpolation replay\\
+\midrule
+1 &28& $[0,9]$     &29\,261 &500\\
+2 &23& $[9,19]$    &37\,697 &12\,201\\
+3 &20& $[19,28]$   &16\,170 &3\,457\\
+4 &18& $[28,38]$   &7\,934  &1\,062\\
+5 &17& $[38,48]$   &17\,384 &993\\
+6 &16& $[48,54]$   &88\,126 &1\,274\\
+7 &15& $[54,67]$   &22\,912 &1\,561\\
+8 &14& $[67,80]$   &4\,641 &3\,716\\
+9 &13& $[80,122]$   &6\,394 &2\,851\\
+10&13& $[122,174]$ &580\,048&109\,036\\
+11&13& $[174,260]$ &428\,601&3\,298\\
+\bottomrule
+\end{tabular}
+\caption{Certified lower margins of a left side that must be nonpositive, in units of $10^{-9}$ rounded down. The replays split the parameter ranges differently.}\label{bands}
+\end{table}
+
+\bfit{Finite check.} For $[g_-,g_+]\subseteq[g_{\rm lo},g_{\rm hi}]$ and $[c_-,c_+]\subseteq[0,\cmax]$, the main verifier minimizes
+\[
+ J-u^2+(1/b-p^2)c^2-2upc+(1-\lambda)ug_-
+\]
+over the $c$ interval as a lower bound on $\mathcal B$. It uses $a_*=u+pc_--g_+$, $V_*=g_+/(1-Br^2)$ and minimizes \eqref{row} at $g_+$ and the minimizing endpoint of the $c$ interval. In rows 1--9 it covers $\ell$ in $[0,(U+V_*)/2]$, intersected with $2\ell\nn\le\delta-c_-^2$. This covers all possibilities by $2\ell\le q=a+t$ and \eqref{ann}.
+
+On a subinterval of $\ell$, the lower endpoint bounds the gain from below and $a_*-\ell_{\rm hi}$ bounds $Q$ from below. The functions $\Gamma$ and $\varepsilon$ increase with $V$ and decrease with $Q$. The supremum defining \eqref{err} increases with $H_*$ and decreases with $\gamma$ and $s_0$. The main verifier uses $1-\Lw\le1-u$ and lower bounds on both mass constraints. The interpolation replay uses $1-\Lw\le1-u-pc_-$. The respective stopping thresholds for a positive margin are $10^{-6}$ and $10^{-7}$. Specifically, $D_0\le a$ holds on the entire row by $1.052(2E+2\delta)\le (u-g_{\rm hi})^2$. For \eqref{two} it bounds $D_1$ from above with $a_*,Q_*=a_*-\ell_{\rm hi},V_*$, requiring $Q_*>0$, this upper bound at most $a_*$, and \eqref{clip} with $Q_*,V_*$. A lower bound for $S_{\rm big}$ is $(.078+.912a_*-c_+)/2.156$. It bisects unresolved boxes. Table~\ref{bands} reports the positive lower bounds obtained.
+
+\bfit{Coverage.} As $r$ decreases the maximum of the parabolic average cannot increase. Thus $g$ cannot decrease. Failure to lie in row 1 forces $1000g>9$ at its radius and hence at the next. Iterating, some row must apply since $g<.26$. Each row gives a contradiction. This proves the theorem.\hfill$\square$
+
+
+\newpage
+\section{Verifying the certificate}
+From the directory containing \texttt{proof.json}, use Python 3.11 or later. Both verifiers use the Python standard library.
+\begin{quote}\ttfamily
+python -B -O -S verify.py\\
+python -B -I -O -S audit.py
+\end{quote}
+The first program uses \texttt{polynomial.py}, a Machin formula for $\pi$, and rational Taylor remainders. It verifies 1,264 nonnegative polynomial pieces and 1,440 parameter subboxes. The optional search in \texttt{generate.py} uses NumPy and SciPy. Its trial value $.410745$ helped find coefficients. Both verifiers use the saved integers to check the bound $.410742$.
+
+\bfit{Second calculation.} The separate script \texttt{audit.py} checks the targets in Section 6 by interpolation in angle. The charts $x$ and $1/x$ on $[0,1]$ have angular derivative at most two in magnitude. On either smooth tent branch, the angular second derivative of the slack is bounded in magnitude by
+\[
+           1+\sum_{j=1}^n j^2(|f_j|+|d_j|)+h'/\kap',
+           \qquad \kap'=(\omega r')^2/2.
+\]
+For a chart interval of width $d'$ this bound times $(d')^2/2$ controls the interpolation loss. At both endpoints the smaller of the two branch slacks is used, which bounds both branches from below. The check covers 56,850 intervals. Let $T=10^{24}$. In units of $1/T$, the complex error for a constant phase starts below $3$ after degree-29 Taylor expansion at $x/256$. Eight squarings with $e\mapsto 2e+3$ give $1533<2000$. At a chart endpoint, the error in power $j$ is at most $4j$ by $e_{j+1}\le(1+\sqrt{2}/T)e_j+2\sqrt{2}$, $e_0=0$. With $n\le50$, coefficient absolute sum at most $1000$, $h'\le100$ and $\kap'>.001$, the polynomial, tent and target cost at most $200000$, $100100$ and $6003$ units, respectively. Their sum is below the $10^7$ units deducted ($10^{-17}$). This script also repeats the scalar inequalities with separate endpoints for $c^2$ and $\theta\Lw$, alternate subdivisions, and a check in the variable $x^2+y^2$ for rectangle masses $x,y$.
+
+Both verifiers accepted the certificate. Running \texttt{python -B -O -S controls.py} reproduced all 18 expected rejections of invalid inputs.
+
+\bfit{Contributions.} Zhan Xu initiated the project, requested a second review and checked the proof, program outputs and references. OpenAI Codex selected the problem, developed the argument, wrote and ran the programs and drafted the manuscript. Google Gemini reviewed the exposition and performed a static review of the code.
+
+\begingroup
+\small
+\setlength{\parskip}{1pt}
+\renewcommand{\refname}{Sources and prior work}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{BS} R. C. Barnard and S. Steinerberger, \href{https://arxiv.org/abs/1903.08731}{Three convolution inequalities on the real line with connections to additive combinatorics}, \emph{J. Number Theory} 207 (2020), 42--55.
+\bibitem{table} D. Davis, P. Ivanisvili, T. Tao and contributors, \href{https://teorth.github.io/optimizationproblems/constants/1c.html}{Optimization Constants in Mathematics, entry 1c}. Bounds, references and verification status consulted 30 December 2026.
+\bibitem{Sonny} Sonny, \href{https://doi.org/10.5281/zenodo.24730598}{Certified nonlinear upper bound for the Barnard--Steinerberger autocorrelation constant}, version 2, 2026.
+\bibitem{Seelman} P. Seelman, \href{https://github.com/Aspect5/teorth-certificates/blob/d8a4994157dad6bcf79aab190815129fef6f3cca/c1c-double-period-note/double_period_c1c.pdf}{A doubled circle bound for the Barnard--Steinerberger constant}, 18 December 2026, in particular Lemmas 2--4.
+\bibitem{recent} N. Tiruviluamala, \href{https://github.com/theslyprofessor/opt-certs-2026-12/tree/c38e05c24091ef2d9189b2dac1f41d4aa8d27390/C_1c_v1}{two-radius} and \href{https://github.com/theslyprofessor/opt-certs-2026-12/tree/fe2c00328f700e918dc24972cebde44234f5e412/C_1c_ub_v2}{degree-26 kernel} certificates, 19--20 December 2026. A. R. Iqbal, \href{https://github.com/abdulrahimiqbal/verified-world-records/tree/2efde3837be33766c2b1f48a1d4908c89605c780/examples/autocorrelation_1c_ub}{four-radius Fourier-phase certificate}, 20 December 2026.
+\bibitem{Coleman} T. Coleman, \href{https://github.com/c1theo/c1c-barnard-steinerberger-certificate/tree/b999b05a34e2d0ba9988fd55ed20e4899881ff82}{Certified upper bound for $C_{1\mathrm c}$}, 25 December 2026. See also \href{https://github.com/teorth/optimizationproblems/pull/1495}{submission 1495}.
+\bibitem{Kravitz} N. Kravitz, \href{https://arxiv.org/abs/2004.06611}{Generalized difference sets and autocorrelation integrals}, arXiv:2004.06611, Theorem 3.1.
+\bibitem{BT} A. Bernshteyn and M. Tait, \href{https://arxiv.org/abs/1901.09411}{Improved lower bound for difference bases}, 2019, Section 1.
+\end{thebibliography}
+\endgroup
+\end{document}

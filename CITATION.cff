@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the research note and identify the certificate version used."
+type: software
+title: "Verification package for the Barnard–Steinerberger autocorrelation upper bound 0.410742"
+version: "1.0.0"
+authors:
+  - family-names: "Xu"
+    given-names: "Zhan"
+    orcid: "https://orcid.org/0009-0002-0896-5096"
+license: MIT
+preferred-citation:
+  type: report
+  title: "An upper bound for the Barnard–Steinerberger autocorrelation constant"
+  authors:
+    - family-names: "Xu"
+      given-names: "Zhan"
+      orcid: "https://orcid.org/0009-0002-0896-5096"
+  year: 2026
+  version: "1.0.0"
+  doi: "10.5281/zenodo.25789620"
